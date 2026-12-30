@@ -8,7 +8,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from agentctl_core.hosts.inventory import HostConf
+from orberad.hosts.inventory import HostConf
 
 GROUP_ID_RE = re.compile(r"[a-z0-9][a-z0-9_-]{0,39}")
 # the same rule as core's SSH_DESTINATION

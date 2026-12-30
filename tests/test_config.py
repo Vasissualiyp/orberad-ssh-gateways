@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from actl_ssh_gateways import config
 from helpers import HOSTS, LOGIN, host, socket_group
+from orberad_ssh_gateways import config
 
 
 def one(*groups: dict, hosts=HOSTS) -> config.Group:

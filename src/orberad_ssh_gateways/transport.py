@@ -7,16 +7,16 @@ import threading
 from collections.abc import Callable, Sequence
 from typing import Any
 
-from agentctl_core.hosts import inventory
-from agentctl_core.hosts.inventory import HostConf
-from agentctl_core.hosts.transport import run_bounded
-from agentctl_core.kernel.clock import Clock, iso
-from agentctl_core.kernel.errors import NotFound, Refused
+from orberad.hosts import inventory
+from orberad.hosts.inventory import HostConf
+from orberad.hosts.transport import run_bounded
+from orberad.kernel.clock import Clock, iso
+from orberad.kernel.errors import NotFound, Refused
 
-from actl_ssh_gateways import chain
-from actl_ssh_gateways.config import Group, Settings
-from actl_ssh_gateways.probe import require_ssh
-from actl_ssh_gateways.ways import Ways
+from orberad_ssh_gateways import chain
+from orberad_ssh_gateways.config import Group, Settings
+from orberad_ssh_gateways.probe import require_ssh
+from orberad_ssh_gateways.ways import Ways
 
 
 def host_conf(name: str) -> HostConf:
@@ -114,7 +114,7 @@ class GatewayTransport:
 
 
 def status(transport: GatewayTransport) -> dict[str, Any]:
-    """The groups and their cached ways, as `actl ssh-gateways --json` prints them; no probe."""
+    """The groups and their cached ways, as `orberad ssh-gateways --json` prints them; no probe."""
     settings, ways = transport.settings, transport.ways
     rows = [_row(group, ways) for group in settings.groups]
     return {"groups": rows, "errors": list(settings.errors)}

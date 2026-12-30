@@ -4,12 +4,12 @@ import socket
 import time
 
 import pytest
-from agentctl_core.hosts.transport import run_bounded
+from orberad.hosts.transport import run_bounded
 
-from actl_ssh_gateways import chain, probe
-from actl_ssh_gateways.config import Group
 from conftest import LOGIN, Machines
 from helpers import HOSTS, cluster
+from orberad_ssh_gateways import chain, probe
+from orberad_ssh_gateways.config import Group
 
 
 def socket_group() -> Group:
@@ -56,7 +56,7 @@ def test_the_local_answer_does_not_wait_for_a_hanging_candidate(
     machines: Machines, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     machines.add("box2")
-    monkeypatch.setenv("ACTL_FAKE_HANG", "box2")
+    monkeypatch.setenv("ORBERAD_FAKE_HANG", "box2")
     with socket.create_server(("127.0.0.1", 0)) as server:
         started = time.monotonic()
         way = ask(tcp_group(server.getsockname()[1]))
@@ -72,7 +72,7 @@ def test_a_closed_port_is_no_way(machines: Machines) -> None:
 
 def test_a_probe_is_bounded(machines: Machines, monkeypatch: pytest.MonkeyPatch) -> None:
     machines.add("box2")
-    monkeypatch.setenv("ACTL_FAKE_HANG", "box2")
+    monkeypatch.setenv("ORBERAD_FAKE_HANG", "box2")
     started = time.monotonic()
     assert ask(tcp_group(closed_port()), timeout=1.0) is None
     assert time.monotonic() - started < 1.5

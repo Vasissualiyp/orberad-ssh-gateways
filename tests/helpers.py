@@ -5,20 +5,20 @@ from __future__ import annotations
 import tomllib
 from collections.abc import Callable
 
-from agentctl_core.hosts import inventory
-from agentctl_core.hosts.inventory import HostConf
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.kernel.store import JsonStore
+from orberad.hosts import inventory
+from orberad.hosts.inventory import HostConf
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.paths import Paths
+from orberad.kernel.store import JsonStore
 
-from actl_ssh_gateways import config
-from actl_ssh_gateways.transport import GatewayTransport
-from actl_ssh_gateways.ways import Ways
 from conftest import LOGIN, Machines
+from orberad_ssh_gateways import config
+from orberad_ssh_gateways.transport import GatewayTransport
+from orberad_ssh_gateways.ways import Ways
 
 CONFIG = f"""
 [plugins]
-extra = ["actl_ssh_gateways:contributor"]
+extra = ["orberad_ssh_gateways:contributor"]
 
 [[hosts]]
 name = "box2"
@@ -27,7 +27,7 @@ name = "box2"
 name = "node1"
 transport = "ssh-gateways"
 group = "cluster1"
-node = ["python3", "-P", "-m", "agentctl_core"]
+node = ["python3", "-P", "-m", "orberad"]
 
 [[plugins.ssh-gateways.groups]]
 id = "cluster1"

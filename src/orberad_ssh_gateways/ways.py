@@ -7,15 +7,15 @@ import threading
 from collections.abc import Callable, Sequence
 from typing import Any
 
-from agentctl_core.hosts import inventory
-from agentctl_core.hosts.inventory import HostConf
-from agentctl_core.kernel.clock import Clock
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.kernel.store import JsonStore
+from orberad.hosts import inventory
+from orberad.hosts.inventory import HostConf
+from orberad.kernel.clock import Clock
+from orberad.kernel.errors import Refused
+from orberad.kernel.store import JsonStore
 
-from actl_ssh_gateways.chain import SOCK_RE, Way
-from actl_ssh_gateways.config import DEST_RE, Group, Settings
-from actl_ssh_gateways.probe import probe_group
+from orberad_ssh_gateways.chain import SOCK_RE, Way
+from orberad_ssh_gateways.config import DEST_RE, Group, Settings
+from orberad_ssh_gateways.probe import probe_group
 
 _WAY_KEYS = ("via", "via_local", "via_ssh", "sock", "at")  # the fields of a Way after `group`
 _locks: dict[str, threading.Lock] = {}

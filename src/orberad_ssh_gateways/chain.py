@@ -9,9 +9,9 @@ import shlex
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from actl_ssh_gateways.config import DEST_RE, Group
+from orberad_ssh_gateways.config import DEST_RE, Group
 
-MARK = "ACTL-GW "
+MARK = "ORBERAD-GW "
 SOCK_RE = re.compile(r"/[A-Za-z0-9_./@%+=,:-]{1,200}")
 _QUIET = ("-o", "ConnectTimeout=5", "-o", "LogLevel=ERROR")
 BATCH = ("-T", "-x", "-a", "-o", "BatchMode=yes", "-o", "ControlMaster=no", *_QUIET)
@@ -34,7 +34,7 @@ class Way:
 
 
 def local_ssh() -> str:
-    return os.environ.get("ACTL_SSH_BIN") or "ssh"
+    return os.environ.get("ORBERAD_SSH_BIN") or "ssh"
 
 
 def hop(program: str, options: Sequence[str], dest: str, inner: Sequence[str]) -> list[str]:
@@ -86,7 +86,7 @@ def probe_snippet(group: Group, *, ssh_program: str) -> str:
             f"for s in {' '.join(group.sockets)}; do "
             f'[ -S "$s" ] && {ssh} -S "$s" -o ControlMaster=no -o BatchMode=yes '
             f"-O check -- {login} >/dev/null 2>&1 "
-            "&& { printf 'ACTL-GW %s\\n' \"$s\"; exit 0; }; done; exit 1"
+            "&& { printf 'ORBERAD-GW %s\\n' \"$s\"; exit 0; }; done; exit 1"
         )
     targets = " ".join(map(shlex.quote, group.tcp))
     return (
@@ -94,7 +94,7 @@ def probe_snippet(group: Group, *, ssh_program: str) -> str:
         "T=; command -v timeout >/dev/null 2>&1 && T='timeout 3'; "
         f"for t in {targets}; do h=${{t%:*}}; p=${{t##*:}}; "
         """$T bash -c 'exec 3<>"/dev/tcp/$0/$1"' "$h" "$p" >/dev/null 2>&1 """
-        "&& { echo 'ACTL-GW -'; exit 0; }; done; exit 1"
+        "&& { echo 'ORBERAD-GW -'; exit 0; }; done; exit 1"
     )
 
 

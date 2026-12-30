@@ -7,14 +7,14 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
-from agentctl_core.hosts import inventory
-from agentctl_core.hosts.transport import run_bounded
-from agentctl_core.kernel.errors import NotFound, Refused
+from orberad.hosts import inventory
+from orberad.hosts.transport import run_bounded
+from orberad.kernel.errors import NotFound, Refused
 
-from actl_ssh_gateways import chain
-from actl_ssh_gateways.transport import Runner, host_field
 from conftest import LOGIN, Machines
 from helpers import CONFIG, cluster, gateway, section
+from orberad_ssh_gateways import chain
+from orberad_ssh_gateways.transport import Runner, host_field
 
 SRC = Path(__file__).resolve().parent.parent / "src"
 
@@ -106,7 +106,7 @@ def test_a_call_that_runs_too_long_reports_the_callers_time_out(setup) -> None:
 
 def test_without_ssh_the_text_says_what_to_install(setup, monkeypatch: pytest.MonkeyPatch) -> None:
     transport, _, _ = setup
-    monkeypatch.setenv("ACTL_SSH_BIN", "/nonexistent/ssh")
+    monkeypatch.setenv("ORBERAD_SSH_BIN", "/nonexistent/ssh")
     found = refusal(lambda: transport.run(node1(), ["true"]))
     assert found.extra == {"host": "node1", "status": "missing"}
     assert "install OpenSSH to reach node1" in found.text
@@ -130,9 +130,9 @@ def test_the_node_archive_can_load_everything_but_the_command() -> None:
     code = """
 import sys
 for name in ("web", "auth", "cli", "tui"):
-    sys.modules["agentctl_core." + name] = None
-import actl_ssh_gateways
-from actl_ssh_gateways import chain, config, probe, transport, ways
+    sys.modules["orberad." + name] = None
+import orberad_ssh_gateways
+from orberad_ssh_gateways import chain, config, probe, transport, ways
 """
     env = {**os.environ, "PYTHONPATH": str(SRC)}
     subprocess.run([sys.executable, "-P", "-c", code], env=env, check=True)

@@ -4,7 +4,7 @@ Service `ssh-gateways.runner`, version 1.0:
 
 - `run(host, argv, *, input=None, timeout=20.0) -> (code, stdout, stderr)`: run `argv` on a member.
 - `way(host)`: the cached way of the host's group as `{"via", "sock", "age_s"}`, or `None`. No probe.
-- `status()`: the object that `actl ssh-gateways --json` prints.
+- `status()`: the object that `orberad ssh-gateways --json` prints.
 
 Hosts board: each member's row carries `x["ssh-gateways"]` = `{"via", "probe", "age_s"}`, read from
 the cached way only (never a probe); `via` and `age_s` are `null` while no way is known. Core

@@ -26,5 +26,5 @@ files = ["<state>/plugins/ssh-gateways/ways.json (cached gateway choice)", "ssh 
 programs = ["ssh", "sh", "bash (tcp probes)", "timeout (when present, tcp probes)"]
 
 [entry]
-python = "actl_ssh_gateways:contributor"
-node = "actl_ssh_gateways:contributor"
+python = "orberad_ssh_gateways:contributor"
+node = "orberad_ssh_gateways:contributor"

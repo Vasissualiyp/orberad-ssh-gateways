@@ -4,7 +4,7 @@ import threading
 from collections.abc import Callable
 
 import pytest
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
 from conftest import Machines
 from helpers import cluster, gateway, section

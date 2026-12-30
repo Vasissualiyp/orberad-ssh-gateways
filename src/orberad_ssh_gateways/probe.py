@@ -9,12 +9,12 @@ import threading
 import time
 from collections.abc import Callable, Sequence
 
-from agentctl_core.hosts.inventory import HostConf
-from agentctl_core.hosts.transport import run_bounded
-from agentctl_core.kernel.errors import Refused
+from orberad.hosts.inventory import HostConf
+from orberad.hosts.transport import run_bounded
+from orberad.kernel.errors import Refused
 
-from actl_ssh_gateways import chain
-from actl_ssh_gateways.config import Group
+from orberad_ssh_gateways import chain
+from orberad_ssh_gateways.config import Group
 
 
 def require_ssh(host: str) -> None:

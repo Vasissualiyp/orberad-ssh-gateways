@@ -1,9 +1,9 @@
 """The fake ssh: control sockets on top of core's fake of another machine.
 
-A master is "open" when its socket path is listed in the JSON array $ACTL_FAKE_MASTERS and exists.
-A destination listed in $ACTL_FAKE_HANG never answers. As OpenSSH does, `-S` with a dead master
-and no `-O` falls back to a new connection, logged as a line ["new-login", destination], unless
-`ProxyCommand=false` is given: then it fails without connecting.
+A master is "open" when its socket path is listed in the JSON array $ORBERAD_FAKE_MASTERS and
+exists. A destination listed in $ORBERAD_FAKE_HANG never answers. As OpenSSH does, `-S` with a
+dead master and no `-O` falls back to a new connection, logged as a line ["new-login",
+destination], unless `ProxyCommand=false` is given: then it fails without connecting.
 """
 
 from __future__ import annotations
@@ -13,17 +13,17 @@ import os
 import sys
 import time
 
-from agentctl_core.testing import fakessh
+from orberad.testing import fakessh
 
 GONE = "Control socket connect({}): No such file or directory"
 
 
 def main(argv: list[str]) -> int:
-    log = os.environ.get("ACTL_FAKESSH_LOG")
+    log = os.environ.get("ORBERAD_FAKESSH_LOG")
     destination = argv[argv.index("--") + 1]
-    hanging = destination in os.environ.get("ACTL_FAKE_HANG", "").split(",")
+    hanging = destination in os.environ.get("ORBERAD_FAKE_HANG", "").split(",")
     sock = argv[argv.index("-S") + 1] if "-S" in argv else None
-    masters = json.loads(os.environ.get("ACTL_FAKE_MASTERS", "[]"))
+    masters = json.loads(os.environ.get("ORBERAD_FAKE_MASTERS", "[]"))
     missing = sock is not None and (sock not in masters or not os.path.exists(sock))
     if missing and "-O" not in argv and "ProxyCommand=false" not in argv:
         if log:

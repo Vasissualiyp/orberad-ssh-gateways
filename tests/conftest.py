@@ -1,8 +1,9 @@
 """The fake machines on top of core's test isolation.
 
-core's `agentctl_core.testing.isolation` (loaded with `-p` in pyproject.toml) gives each test its
-own ACTL_HOME, HOME and XDG roots, ACTL_HOST_NAME=box1 and failing stubs of real tools. Here the
-fake ssh comes first on PATH and a context reads the test's config. No real ssh host is reached.
+core's `orberad.testing.isolation` (loaded with `-p` in pyproject.toml) gives each test its
+own ORBERAD_HOME, HOME and XDG roots, ORBERAD_HOST_NAME=box1 and failing stubs of real tools.
+Here the fake ssh comes first on PATH and a context reads the test's config. No real ssh host is
+reached.
 """
 
 from __future__ import annotations
@@ -16,9 +17,9 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing.agents import make_context
+from orberad.agents import records
+from orberad.kernel.paths import Paths
+from orberad.testing.agents import make_context
 
 FAKES = Path(__file__).resolve().parent / "fakes"
 LOGIN = "alice@login.cluster1.example.com"
@@ -28,7 +29,7 @@ LOGIN = "alice@login.cluster1.example.com"
 def fake_ssh(isolated: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setenv("PATH", f"{FAKES}{os.pathsep}{os.environ['PATH']}")
     monkeypatch.setenv("PYTHON", sys.executable)
-    monkeypatch.setenv("ACTL_SSH_BIN", str(FAKES / "ssh"))
+    monkeypatch.setenv("ORBERAD_SSH_BIN", str(FAKES / "ssh"))
     restore = records.use(make_context(tmp_path))
     yield
     restore()
@@ -60,7 +61,7 @@ class Machines:
         # short, for socket paths
         self.root = Path(tempfile.mkdtemp(prefix="gw", dir="/tmp"))
         self.log = self.root / "ssh.log"
-        monkeypatch.setenv("ACTL_FAKESSH_LOG", str(self.log))
+        monkeypatch.setenv("ORBERAD_FAKESSH_LOG", str(self.log))
 
     def add(self, destination: str, name: str | None = None) -> Path:
         home = self.root / f"m{len(self.homes)}"
@@ -70,7 +71,7 @@ class Machines:
             d: {"home": str(h), "host": name if d == destination and name else d.split("@")[0]}
             for d, h in self.homes.items()
         }
-        self.monkeypatch.setenv("ACTL_FAKESSH_MAP", json.dumps(table))
+        self.monkeypatch.setenv("ORBERAD_FAKESSH_MAP", json.dumps(table))
         return home
 
     def master(self, home: Path, name: str = "cm-cluster1-x") -> str:
@@ -86,7 +87,7 @@ class Machines:
         self._publish()
 
     def _publish(self) -> None:
-        self.monkeypatch.setenv("ACTL_FAKE_MASTERS", json.dumps(self.masters))
+        self.monkeypatch.setenv("ORBERAD_FAKE_MASTERS", json.dumps(self.masters))
 
     def lines(self) -> list[list[str]]:
         if not self.log.exists():

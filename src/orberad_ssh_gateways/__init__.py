@@ -8,11 +8,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.kernel.contrib import CliCommand, HostField, SettingsSchema
+from orberad.kernel.contrib import CliCommand, HostField, SettingsSchema
 
-from actl_ssh_gateways import config
-from actl_ssh_gateways.transport import GatewayTransport, Lazy, Runner, host_field
-from actl_ssh_gateways.ways import Ways
+from orberad_ssh_gateways import config
+from orberad_ssh_gateways.transport import GatewayTransport, Lazy, Runner, host_field
+from orberad_ssh_gateways.ways import Ways
 
 __version__ = "0.1.0"
 
@@ -39,7 +39,7 @@ class Contributor:
             CliCommand(
                 "ssh-gateways",
                 "machines reached through a gateway machine",
-                "actl_ssh_gateways.cli:Command",
+                "orberad_ssh_gateways.cli:Command",
                 inside_agent="allow",
             ),
         )
@@ -54,7 +54,7 @@ class Contributor:
 
 
 def _parse(section: dict[str, Any]) -> config.Settings:
-    from agentctl_core.hosts import inventory
+    from orberad.hosts import inventory
 
     return config.parse(section, inventory.hosts())
 

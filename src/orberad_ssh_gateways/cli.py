@@ -1,4 +1,4 @@
-"""`actl ssh-gateways`: the groups and their ways, a fresh probe, and a terminal through one."""
+"""`orberad ssh-gateways`: the groups and their ways, a fresh probe, and a terminal through one."""
 
 from __future__ import annotations
 
@@ -9,11 +9,11 @@ import shlex
 import unicodedata
 from typing import Any, TextIO
 
-from agentctl_core.agents import rails
-from agentctl_core.kernel.errors import NotFound, Refused
+from orberad.agents import rails
+from orberad.kernel.errors import NotFound, Refused
 
-from actl_ssh_gateways.probe import require_ssh
-from actl_ssh_gateways.transport import GatewayTransport, host_conf, status
+from orberad_ssh_gateways.probe import require_ssh
+from orberad_ssh_gateways.transport import GatewayTransport, host_conf, status
 
 NO_GROUPS = "no gateway groups: see [plugins.ssh-gateways] in the README"
 EXIT_REFUSED = 3  # core's exit status of a refusal

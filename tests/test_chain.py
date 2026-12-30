@@ -4,20 +4,20 @@ import shlex
 import socket
 
 import pytest
-from agentctl_core.hosts.transport import run_bounded
+from orberad.hosts.transport import run_bounded
 
-from actl_ssh_gateways import chain
-from actl_ssh_gateways.config import Group
 from conftest import FAKES, Machines
 from helpers import LOGIN
+from orberad_ssh_gateways import chain
+from orberad_ssh_gateways.config import Group
 
 BATCH = list(chain.BATCH)
-ARGV = ["sh", "-c", "x y", "actl", "node", "call", "info"]
+ARGV = ["sh", "-c", "x y", "orberad", "node", "call", "info"]
 
 
 @pytest.fixture(autouse=True)
 def plain_ssh(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("ACTL_SSH_BIN")
+    monkeypatch.delenv("ORBERAD_SSH_BIN")
 
 
 def group(probe: str = "tcp", **more: object) -> Group:
@@ -134,7 +134,7 @@ def test_socket_probe_snippet() -> None:
         'for s in ~/.ssh/cm-cluster1-* /run/cm/*; do [ -S "$s" ] && ssh -S "$s" '
         "-o ControlMaster=no -o BatchMode=yes -O check -- "
         f"{LOGIN} >/dev/null 2>&1 && "
-        "{ printf 'ACTL-GW %s\\n' \"$s\"; exit 0; }; done; exit 1"
+        "{ printf 'ORBERAD-GW %s\\n' \"$s\"; exit 0; }; done; exit 1"
     )
 
 
@@ -144,7 +144,7 @@ def test_tcp_probe_snippet() -> None:
         "T=; command -v timeout >/dev/null 2>&1 && T='timeout 3'; "
         "for t in node1:22 192.0.2.1:2222; do h=${t%:*}; p=${t##*:}; "
         """$T bash -c 'exec 3<>"/dev/tcp/$0/$1"' "$h" "$p" >/dev/null 2>&1 """
-        "&& { echo 'ACTL-GW -'; exit 0; }; done; exit 1"
+        "&& { echo 'ORBERAD-GW -'; exit 0; }; done; exit 1"
     )
 
 
@@ -159,12 +159,12 @@ def test_the_tcp_snippet_really_connects() -> None:
 @pytest.mark.parametrize(
     ("out", "expected"),
     [
-        (b"ACTL-GW /run/cm/a\n", (True, "/run/cm/a")),
-        (b"motd\nACTL-GW -\n", (True, None)),
+        (b"ORBERAD-GW /run/cm/a\n", (True, "/run/cm/a")),
+        (b"motd\nORBERAD-GW -\n", (True, None)),
         (b"hello\n", (False, None)),
-        (b"ACTL-GW /run/$(x)\n", (False, None)),
-        (b"ACTL-GW relative\n", (False, None)),
-        (b"ACTL-GW /a\nACTL-GW /b\n", (True, "/b")),
+        (b"ORBERAD-GW /run/$(x)\n", (False, None)),
+        (b"ORBERAD-GW relative\n", (False, None)),
+        (b"ORBERAD-GW /a\nORBERAD-GW /b\n", (True, "/b")),
     ],
 )
 def test_parse_answer(out: bytes, expected: tuple) -> None:
@@ -174,7 +174,7 @@ def test_parse_answer(out: bytes, expected: tuple) -> None:
 def test_every_word_survives_three_hops(
     machines: Machines, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setenv("ACTL_SSH_BIN", str(FAKES / "ssh"))
+    monkeypatch.setenv("ORBERAD_SSH_BIN", str(FAKES / "ssh"))
     box2 = machines.add("box2")
     machines.add(LOGIN)
     machines.add("node1")

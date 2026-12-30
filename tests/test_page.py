@@ -11,15 +11,15 @@ import os
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import plugins
-from agentctl_core.testing.web import ServerProcess, pair
+from orberad.testing import plugins
+from orberad.testing.web import ServerProcess, pair
 
 TREE = Path(__file__).resolve().parent.parent
 pytestmark = pytest.mark.e2e
 
 
 def test_the_plugins_page_shows_it_with_its_settings(tmp_path: Path) -> None:
-    from agentctl_core.testing import browser
+    from orberad.testing import browser
     from playwright.sync_api import expect
 
     shots = Path(os.environ.get("SHOTS_DIR") or tmp_path)
@@ -27,7 +27,7 @@ def test_the_plugins_page_shows_it_with_its_settings(tmp_path: Path) -> None:
     home = plugins.home_with(TREE)
     cookies = None
     with (
-        ServerProcess(env={"ACTL_HOME": str(home)}) as server,
+        ServerProcess(env={"ORBERAD_HOME": str(home)}) as server,
         browser.shared_browsers(),
     ):
         for size in ("DESKTOP", "PHONE"):
@@ -59,7 +59,7 @@ def test_the_plugins_page_shows_it_with_its_settings(tmp_path: Path) -> None:
 
 def test_the_settings_page_changes_times_but_no_program_and_no_way() -> None:
     home = plugins.home_with(TREE)
-    with ServerProcess(env={"ACTL_HOME": str(home)}) as server:
+    with ServerProcess(env={"ORBERAD_HOME": str(home)}) as server:
         session = pair(server.url, server.pair_link)
 
         def save(values: dict) -> int:

@@ -3,9 +3,9 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "actl-ssh-gateways"
+name = "orberad-ssh-gateways"
 dynamic = ["version"]
-description = "The SSH gateways plugin of agentctl-core."
+description = "The SSH gateways plugin of orberad."
 readme = "README.md"
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
@@ -16,10 +16,10 @@ dependencies = []
 dev = ["pytest>=8", "pytest-timeout>=2.3", "playwright==1.64.0", "ruff==0.17.4"]
 
 [tool.hatch.version]
-path = "src/actl_ssh_gateways/__init__.py"
+path = "src/orberad_ssh_gateways/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/actl_ssh_gateways"]
+packages = ["src/orberad_ssh_gateways"]
 
 [tool.ruff]
 line-length = 100
@@ -37,7 +37,7 @@ ignore = ["S101", "PLR0913", "PLR2004", "PLR0911", "PLR0912", "PLC0415", "RUF001
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "tests"]
-addopts = "-ra --strict-markers --import-mode=importlib -p agentctl_core.testing.isolation"
+addopts = "-ra --strict-markers --import-mode=importlib -p orberad.testing.isolation"
 timeout = 120
 tmp_path_retention_policy = "failed"
 tmp_path_retention_count = 1

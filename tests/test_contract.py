@@ -6,13 +6,13 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
-from agentctl_core import builtin
-from agentctl_core.hosts import node, transport
-from agentctl_core.kernel import config as configuration
-from agentctl_core.kernel.boot import Booted, boot
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins
+from orberad import builtin
+from orberad.hosts import node, transport
+from orberad.kernel import config as configuration
+from orberad.kernel.boot import Booted, boot
+from orberad.kernel.errors import Refused
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins
 
 from conftest import LOGIN, Machines
 from helpers import CONFIG, cluster
