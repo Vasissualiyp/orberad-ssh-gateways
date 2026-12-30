@@ -1,5 +1,7 @@
 # orberad-ssh-gateways
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 Reach machines that only answer through another machine of yours, one that already holds a login or a
 VPN. A plugin of [Orberad](https://github.com/Vasissualiyp/orberad).
 
