@@ -1,0 +1,30 @@
+manifest = 1
+id = "ssh-gateways"
+name = "SSH gateways"
+version = "0.1.0"
+description = "Machines that can only be reached through another machine that already holds a login."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.5,<2"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = [
+  { name = "ssh", reason = "opens the connections, here and on the machines that act as gateways", optional = false, check = ["ssh", "-V"] },
+  { name = "bash", reason = "tcp probes on the machines that may be gateways (only for groups with probe = \"tcp\")", optional = true, check = ["bash", "--version"] },
+]
+services = []
+
+[uses]
+network = ["ssh to the machines named in [[hosts]] and to the gateway logins of [plugins.ssh-gateways]", "tcp connections to the probe targets of tcp groups"]
+files = ["<state>/plugins/ssh-gateways/ways.json (cached gateway choice)", "ssh control sockets matching the configured globs (checked, never created)"]
+programs = ["ssh", "sh", "bash (tcp probes)", "timeout (when present, tcp probes)"]
+
+[entry]
+python = "actl_ssh_gateways:contributor"
+node = "actl_ssh_gateways:contributor"
